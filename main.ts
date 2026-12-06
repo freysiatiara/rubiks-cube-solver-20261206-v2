@@ -79,10 +79,8 @@ function solveAll(facelets, par) {
 }
 initTables();
 for (const id of readdirSync(I).sort()) {
-  const t0 = Date.now();
   const facelets = readFileSync(join(I, id, 'cube.txt'), 'utf8').trim();
   const moves = solveAll(facelets, PARS[id] ?? 15);
   mkdirSync(join(O, id), { recursive: true });
   writeFileSync(join(O, id, 'solution.txt'), moves.map((m) => NAMES[m]).join(' ') + '\n');
-  if (process.env.MAKEFUN_TIME) console.error(id, 'len', moves.length, 'ms', Date.now() - t0);
 }
